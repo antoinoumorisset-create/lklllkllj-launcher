@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>lklllkllj Launcher — Télécharger</title>
+  <meta name="description" content="Télécharge le launcher du modpack Minecraft lklllkllj : un seul bouton JOUER, Minecraft 1.21.1 + Fabric installés automatiquement.">
+  <link rel="icon" href="icon.png">
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #131a22;
+      --line: #24303c;
+      --text: #e8eef5;
+      --muted: #93a3b5;
+      --green: #3ddc6a;
+      --green-dark: #22a34a;
+      --green-glow: rgba(61, 220, 106, .35);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 50% -10%, rgba(61, 220, 106, .18), transparent 60%),
+        radial-gradient(700px 400px at 100% 100%, rgba(56, 130, 246, .10), transparent 60%),
+        var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    header {
+      width: 100%;
+      max-width: 980px;
+      padding: 22px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    header img { width: 40px; height: 40px; border-radius: 8px; image-rendering: pixelated; }
+    header .brand { font-weight: 800; font-size: 1.05rem; letter-spacing: .5px; }
+    header .tag { margin-left: auto; font-size: .8rem; color: var(--muted); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; }
+    main {
+      width: 100%;
+      max-width: 980px;
+      padding: 20px 20px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .hero-icon {
+      width: 112px;
+      height: 112px;
+      border-radius: 24px;
+      image-rendering: pixelated;
+      box-shadow: 0 0 0 1px var(--line), 0 20px 60px rgba(0, 0, 0, .55);
+      margin-bottom: 22px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      line-height: 1.05;
+      letter-spacing: -1px;
+    }
+    h1 span { color: var(--green); }
+    .sub {
+      margin: 0 0 34px;
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.55;
+    }
+    .download {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 26px 56px;
+      min-width: min(100%, 440px);
+      border: none;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #4bea7a 0%, var(--green) 45%, var(--green-dark) 100%);
+      color: #06210f;
+      font-family: inherit;
+      font-size: clamp(1.2rem, 3.4vw, 1.75rem);
+      font-weight: 900;
+      letter-spacing: .3px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 10px 0 #176f32, 0 22px 50px var(--green-glow);
+      transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+    }
+    .download svg { width: 34px; height: 34px; flex: none; }
+    .download:hover { filter: brightness(1.06); transform: translateY(-2px); box-shadow: 0 12px 0 #176f32, 0 26px 60px var(--green-glow); }
+    .download:active { transform: translateY(6px); box-shadow: 0 4px 0 #176f32, 0 10px 26px var(--green-glow); }
+    .download:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+    .meta {
+      margin-top: 18px;
+      font-size: .9rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 18px;
+    }
+    .meta b { color: var(--text); font-weight: 600; }
+    .cards {
+      margin-top: 64px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      text-align: left;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .card .emoji { font-size: 1.5rem; }
+    .card h2 { margin: 10px 0 8px; font-size: 1.02rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.55; }
+    .steps {
+      margin-top: 54px;
+      width: 100%;
+      text-align: left;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px clamp(20px, 4vw, 38px);
+    }
+    .steps h2 { margin: 0 0 18px; font-size: 1.25rem; }
+    .steps ol { margin: 0; padding-left: 22px; color: var(--muted); line-height: 1.8; font-size: .97rem; }
+    .steps strong { color: var(--text); }
+    .server {
+      margin-top: 54px;
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .server .label { color: var(--muted); font-size: .92rem; text-transform: uppercase; letter-spacing: 1px; }
+    .server .ip-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
+    .server code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: clamp(1.1rem, 3.4vw, 1.45rem);
+      font-weight: 700;
+      color: var(--green);
+      background: #0e141b;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 16px;
+      user-select: all;
+    }
+    .copy {
+      font-family: inherit;
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--text);
+      background: #1d2833;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+    .copy:hover { border-color: var(--green); color: var(--green); }
+    footer {
+      margin-top: auto;
+      padding: 26px 20px 34px;
+      color: #66788a;
+      font-size: .82rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="icon.png" alt="Icône du launcher">
+    <span class="brand">lklllkllj Launcher</span>
+    <span class="tag">Minecraft 1.21.1 · Fabric</span>
+  </header>
+
+  <main>
+    <img class="hero-icon" src="icon.png" alt="lklllkllj Launcher">
+    <h1>lklllkllj <span>Launcher</span></h1>
+    <p class="sub">
+      Le lanceur tout-en-un du modpack lklllkllj. Un seul bouton <strong>▶ JOUER</strong> :
+      le launcher installe Minecraft, Fabric et les 20 mods tout seul, puis lance le jeu.
+    </p>
+
+    <a class="download" href="https://github.com/antoinoumorisset-create/lklllkllj-launcher/releases/download/v1.0.0/LklllklljLauncher.exe" rel="noopener" id="dl">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12"/>
+        <path d="M6 11l6 6 6-6"/>
+        <path d="M4 21h16"/>
+      </svg>
+      Télécharger le launcher
+    </a>
+
+    <div class="meta">
+      <span><b>Windows 10/11</b> 64 bits</span>
+      <span><b>19,4 Mo</b> · fichier .exe</span>
+      <span><b>Java 21</b> requis</span>
+    </div>
+
+    <section class="cards">
+      <div class="card">
+        <div class="emoji">🎮</div>
+        <h2>Un seul bouton</h2>
+        <p>Entre ton pseudo et clique sur ▶ JOUER. Le launcher s'occupe de tout le reste.</p>
+      </div>
+      <div class="card">
+        <div class="emoji">📦</div>
+        <h2>Installation automatique</h2>
+        <p>Minecraft 1.21.1, Fabric Loader 0.19.5 et les 20 mods du pack sont téléchargés à la bonne version.</p>
+      </div>
+      <div class="card">
+        <div class="emoji">⚡</div>
+        <h2>Rapide et vérifié</h2>
+        <p>Les fichiers déjà présents sur ton PC sont réutilisés, et tout est vérifié avant de lancer le jeu.</p>
+      </div>
+      <div class="card">
+        <div class="emoji">🧩</div>
+        <h2>Hors-ligne</h2>
+        <p>Pas besoin de compte Microsoft. Le solo, le LAN et les mondes Essential fonctionnent.</p>
+      </div>
+    </section>
+
+    <section class="steps">
+      <h2>Comment jouer</h2>
+      <ol>
+        <li><strong>Télécharge</strong> le launcher avec le gros bouton vert ci-dessus.</li>
+        <li><strong>Lance</strong> LklllklljLauncher.exe (si Windows demande une confirmation, choisis « Informations complémentaires » puis « Exécuter quand même »).</li>
+        <li><strong>Entre ton pseudo</strong> (3 à 16 caractères) et clique sur <strong>▶ JOUER</strong>.</li>
+        <li>Au premier lancement, laisse le launcher installer le pack (barre de progression), puis le jeu démarre.</li>
+      </ol>
+    </section>
+
+    <section class="server" aria-label="Serveur Minecraft">
+      <span class="label">Rejoins le serveur</span>
+      <div class="ip-row">
+        <code id="server-ip">82.124.164.250:25566</code>
+        <button class="copy" type="button" id="copy-ip">Copier l'IP</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>lklllkllj Launcher · Minecraft 1.21.1 + Fabric 0.19.5 · Windows 64 bits</footer>
+
+  <script>
+    // Copie de l'IP du serveur.
+    var ip = document.getElementById("server-ip");
+    var copy = document.getElementById("copy-ip");
+    copy.addEventListener("click", function () {
+      var text = ip.textContent.trim();
+      function done() {
+        copy.textContent = "Copié !";
+        setTimeout(function () { copy.textContent = "Copier l'IP"; }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+      } else {
+        fallback();
+      }
+      function fallback() {
+        var r = document.createRange();
+        r.selectNodeContents(ip);
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+        try { document.execCommand("copy"); done(); } catch (e) {}
+      }
+    });
+
+    // Petit retour visuel quand le téléchargement démarre.
+    var dl = document.getElementById("dl");
+    dl.addEventListener("click", function () {
+      var meta = document.querySelector(".meta");
+      meta.innerHTML = "<span><b>Téléchargement lancé…</b> vérifie le dossier Téléchargements de ton PC.</span>";
+    });
+  </script>
+</body>
+</html>
