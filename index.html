@@ -608,6 +608,7 @@
     </div>
 
     <div class="meta">
+      <span><b id="dl-count">0</b> téléchargement(s)</span>
       <span><b>Windows 10/11</b> 64 bits</span>
       <span><b>19,4 Mo</b> · .exe</span>
       <span><b>Java 21</b> requis (<a href="https://adoptium.net/temurin/releases/?version=21" target="_blank" rel="noopener">télécharger</a>)</span>
@@ -738,9 +739,36 @@
     }
 
     var dl = document.getElementById("dl");
+    var dlCountEl = document.getElementById("dl-count");
+    var DL_KEY = "coco_dl_count";
+    var COUNTER_BASE = "https://api.counterapi.dev/v1/lklllkllj-launcher/downloads";
+
+    function setDlCount(n) {
+      var val = Math.max(0, parseInt(n, 10) || 0);
+      dlCountEl.textContent = String(val);
+      try { localStorage.setItem(DL_KEY, String(val)); } catch (e) {}
+    }
+
+    try {
+      setDlCount(localStorage.getItem(DL_KEY) || "0");
+    } catch (e) {}
+
+    fetch(COUNTER_BASE)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (data && typeof data.count === "number") setDlCount(data.count);
+      })
+      .catch(function () {});
+
     dl.addEventListener("click", function () {
-      var meta = document.querySelector(".meta");
-      meta.innerHTML = "<span><b>Téléchargement lancé…</b> vérifie le dossier Téléchargements de ton PC.</span>";
+      var current = parseInt(dlCountEl.textContent, 10) || 0;
+      setDlCount(current + 1);
+      fetch(COUNTER_BASE + "/up")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (data && typeof data.count === "number") setDlCount(data.count);
+        })
+        .catch(function () {});
     });
 
     var dirtColors = ["#866043", "#6b4c35", "#9c7150", "#5aa339", "#4a8a2e"];
