@@ -127,6 +127,23 @@
     .card .emoji { font-size: 1.5rem; }
     .card h2 { margin: 10px 0 8px; font-size: 1.02rem; }
     .card p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.55; }
+    .mods {
+      margin-top: 54px;
+      width: 100%;
+      text-align: left;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px clamp(20px, 4vw, 38px);
+    }
+    .mods > h2 { margin: 0 0 6px; font-size: 1.25rem; }
+    .mods > .lead { margin: 0 0 22px; color: var(--muted); font-size: .93rem; line-height: 1.5; }
+    .mods-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .mod-group { background: #0e141b; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+    .mod-group h3 { margin: 0 0 12px; font-size: .8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--green); }
+    .mod-group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .mod-group li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: .95rem; }
+    .mod-group li span { color: var(--muted); font-size: .85rem; white-space: nowrap; }
     .steps {
       margin-top: 54px;
       width: 100%;
@@ -197,10 +214,10 @@
     <h1>Coco <span>Launcher</span></h1>
     <p class="sub">
       Le lanceur tout-en-un du modpack lklllkllj. Un seul bouton <strong>▶ JOUER</strong> :
-      Coco Launcher installe Minecraft, Fabric et tous les mods du pack tout seul, puis lance le jeu.
+      Coco Launcher installe Minecraft, Fabric et les 13 mods du pack tout seul, puis lance le jeu.
     </p>
 
-    <a class="download" href="https://github.com/antoinoumorisset-create/lklllkllj-launcher/releases/download/v2.2.0/CocoLauncher.exe" rel="noopener" id="dl">
+    <a class="download" href="https://github.com/antoinoumorisset-create/lklllkllj-launcher/releases/download/v2.2.1/CocoLauncher.exe" rel="noopener" id="dl">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 3v12"/>
         <path d="M6 11l6 6 6-6"/>
@@ -224,7 +241,7 @@
       <div class="card">
         <div class="emoji">📦</div>
         <h2>Installation automatique</h2>
-        <p>Minecraft 1.21.1, Fabric Loader 0.19.5 et tous les mods du pack sont téléchargés à la bonne version.</p>
+        <p>Minecraft 1.21.1, Fabric Loader 0.19.5 et les 13 mods du pack sont téléchargés à la bonne version.</p>
       </div>
       <div class="card">
         <div class="emoji">⚡</div>
@@ -235,6 +252,36 @@
         <div class="emoji">🧩</div>
         <h2>Hors-ligne</h2>
         <p>Pas besoin de compte Microsoft. Le solo et le LAN fonctionnent.</p>
+      </div>
+    </section>
+
+    <section class="mods" aria-label="Mods du pack">
+      <h2>Les mods du pack</h2>
+      <p class="lead">13 mods installés automatiquement à la bonne version : 6 mods de contenu et 7 bibliothèques.</p>
+      <div class="mods-grid">
+        <div class="mod-group">
+          <h3>Mods de contenu / gameplay</h3>
+          <ul>
+            <li>BetterEnd <span>— 21.0.11</span></li>
+            <li>Biomes O’ Plenty <span>— 21.1.0.14</span></li>
+            <li>Better Advancements <span>— 0.4.3.21</span></li>
+            <li>Comforts <span>— 9.0.5</span></li>
+            <li>Dungeons Arise <span>— 2.1.68</span></li>
+            <li>Traveller’s Backpack <span>— 10.1.40</span></li>
+          </ul>
+        </div>
+        <div class="mod-group">
+          <h3>Bibliothèques / dépendances</h3>
+          <ul>
+            <li>Fabric API <span>— 0.116.18</span></li>
+            <li>BCLib <span>— 21.0.13</span></li>
+            <li>WorldWeaver (WoVer) <span>— 21.0.13</span></li>
+            <li>TerraBlender <span>— 4.1.0.8</span></li>
+            <li>GlitchCore <span>— 2.1.0.2</span></li>
+            <li>Cardinal Components API <span>— 6.1.3</span></li>
+            <li>Cloth Config <span>— 15.0.140</span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
