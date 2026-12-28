@@ -339,6 +339,58 @@
       font-size: .8rem;
       text-align: center;
     }
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(143, 153, 166, .45);
+    }
+    footer a:hover { color: var(--green); border-bottom-color: var(--green); }
+
+    /* Bandeau cookies */
+    .cookie-banner {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 50;
+      width: min(360px, calc(100vw - 40px));
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, .55);
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cookie-banner.is-visible { display: flex; }
+    .cookie-banner p {
+      margin: 0;
+      font-size: .86rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .cookie-banner strong { color: var(--text); }
+    .cookie-actions { display: flex; gap: 8px; }
+    .cookie-btn {
+      flex: 1;
+      font-family: inherit;
+      font-size: .84rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: var(--dirt-cursor-pointer);
+      transition: border-color .12s ease, filter .12s ease;
+    }
+    .cookie-btn:hover { border-color: var(--muted); }
+    .cookie-btn.accept {
+      background: var(--green);
+      border-color: var(--green-dark);
+      color: #06210f;
+    }
+    .cookie-btn.accept:hover { filter: brightness(1.06); }
 
     @media (max-width: 720px) {
       .features { grid-template-columns: 1fr; }
@@ -529,7 +581,18 @@
     </div>
   </main>
 
-  <footer>Coco Launcher · Minecraft 1.21.1 + Fabric 0.19.5 · Windows 64 bits</footer>
+  <footer>
+    Coco Launcher · Minecraft 1.21.1 + Fabric 0.19.5 · Windows 64 bits ·
+    <a href="#" id="cookie-settings">Cookies</a>
+  </footer>
+
+  <aside class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Préférences de cookies">
+    <p><strong>Cookies</strong> — Ce site utilise des cookies pour mémoriser ton choix et tes préférences.</p>
+    <div class="cookie-actions">
+      <button class="cookie-btn" type="button" id="cookie-refuse">Refuser</button>
+      <button class="cookie-btn accept" type="button" id="cookie-accept">Accepter</button>
+    </div>
+  </aside>
 
   <script>
     var ip = document.getElementById("server-ip");
@@ -627,6 +690,49 @@
         e.preventDefault();
         hitBlock();
       }
+    });
+
+    // Gestion des cookies.
+    function setCookie(name, value, days) {
+      var d = new Date();
+      d.setTime(d.getTime() + days * 86400000);
+      document.cookie = name + "=" + encodeURIComponent(value) + ";expires=" + d.toUTCString() + ";path=/;SameSite=Lax";
+    }
+    function getCookie(name) {
+      var prefix = name + "=";
+      var parts = document.cookie.split(";");
+      for (var i = 0; i < parts.length; i++) {
+        var c = parts[i].trim();
+        if (c.indexOf(prefix) === 0) return decodeURIComponent(c.substring(prefix.length));
+      }
+      return null;
+    }
+
+    var cookieBanner = document.getElementById("cookie-banner");
+    var cookieAccept = document.getElementById("cookie-accept");
+    var cookieRefuse = document.getElementById("cookie-refuse");
+    var cookieSettings = document.getElementById("cookie-settings");
+
+    if (!getCookie("coco_cookies")) {
+      cookieBanner.classList.add("is-visible");
+    }
+
+    cookieAccept.addEventListener("click", function () {
+      setCookie("coco_cookies", "accepted", 365);
+      var visits = parseInt(getCookie("coco_visits") || "0", 10) + 1;
+      setCookie("coco_visits", String(visits), 365);
+      cookieBanner.classList.remove("is-visible");
+    });
+
+    cookieRefuse.addEventListener("click", function () {
+      setCookie("coco_cookies", "refused", 365);
+      setCookie("coco_visits", "", -1);
+      cookieBanner.classList.remove("is-visible");
+    });
+
+    cookieSettings.addEventListener("click", function (e) {
+      e.preventDefault();
+      cookieBanner.classList.add("is-visible");
     });
   </script>
 </body>
