@@ -10,15 +10,25 @@
     :root {
       --bg: #0b0f14;
       --panel: #131a22;
+      --panel-hover: #17202a;
       --line: #24303c;
       --text: #e8eef5;
       --muted: #93a3b5;
       --green: #3ddc6a;
       --green-dark: #22a34a;
       --green-glow: rgba(61, 220, 106, .35);
+      /* Curseur bloc de terre Minecraft (pixel art 32x32) */
+      --dirt-cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 16 16' shape-rendering='crispEdges'><rect x='1' y='1' width='14' height='14' fill='%2324180f'/><rect x='2' y='2' width='12' height='12' fill='%23866043'/><rect x='2' y='2' width='12' height='3' fill='%235aa339'/><rect x='3' y='5' width='2' height='1' fill='%235aa339'/><rect x='7' y='5' width='3' height='1' fill='%234a8a2e'/><rect x='12' y='5' width='2' height='1' fill='%235aa339'/><rect x='4' y='2' width='2' height='1' fill='%2372bd4b'/><rect x='9' y='3' width='3' height='1' fill='%234a8a2e'/><rect x='3' y='7' width='2' height='2' fill='%236b4c35'/><rect x='8' y='6' width='2' height='2' fill='%239c7150'/><rect x='11' y='8' width='2' height='2' fill='%23593e2a'/><rect x='5' y='10' width='2' height='2' fill='%239c7150'/><rect x='9' y='11' width='3' height='2' fill='%236b4c35'/><rect x='3' y='12' width='2' height='1' fill='%23593e2a'/></svg>") 4 4, auto;
+      --dirt-cursor-pointer: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 16 16' shape-rendering='crispEdges'><rect x='1' y='1' width='14' height='14' fill='%233ddc6a'/><rect x='2' y='2' width='12' height='12' fill='%23866043'/><rect x='2' y='2' width='12' height='3' fill='%236cc445'/><rect x='3' y='5' width='2' height='1' fill='%236cc445'/><rect x='7' y='5' width='3' height='1' fill='%235aa339'/><rect x='12' y='5' width='2' height='1' fill='%236cc445'/><rect x='4' y='2' width='2' height='1' fill='%238ae063'/><rect x='9' y='3' width='3' height='1' fill='%235aa339'/><rect x='3' y='7' width='2' height='2' fill='%236b4c35'/><rect x='8' y='6' width='2' height='2' fill='%239c7150'/><rect x='11' y='8' width='2' height='2' fill='%23593e2a'/><rect x='5' y='10' width='2' height='2' fill='%239c7150'/><rect x='9' y='11' width='3' height='2' fill='%236b4c35'/><rect x='3' y='12' width='2' height='1' fill='%23593e2a'/></svg>") 4 4, pointer;
     }
+
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+
+    html {
+      scroll-behavior: smooth;
+      cursor: var(--dirt-cursor);
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -27,31 +37,81 @@
       background:
         radial-gradient(900px 500px at 50% -10%, rgba(61, 220, 106, .18), transparent 60%),
         radial-gradient(700px 400px at 100% 100%, rgba(56, 130, 246, .10), transparent 60%),
+        linear-gradient(rgba(255, 255, 255, .018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .018) 1px, transparent 1px),
         var(--bg);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px, 100% 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
+      cursor: var(--dirt-cursor);
+      overflow-x: hidden;
     }
+
+    a, button, [role="button"], .copy, .download, nav a {
+      cursor: var(--dirt-cursor-pointer);
+    }
+
     header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      width: 100%;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(11, 15, 20, .75);
+      border-bottom: 1px solid rgba(36, 48, 60, .65);
+      display: flex;
+      justify-content: center;
+    }
+
+    .header-inner {
       width: 100%;
       max-width: 980px;
-      padding: 22px 20px;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       gap: 12px;
     }
-    header img { width: 40px; height: 40px; border-radius: 8px; image-rendering: pixelated; }
+
+    header img { width: 38px; height: 38px; border-radius: 8px; image-rendering: pixelated; }
     header .brand { font-weight: 800; font-size: 1.05rem; letter-spacing: .5px; }
-    header .tag { margin-left: auto; font-size: .8rem; color: var(--muted); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; }
+
+    nav {
+      margin-left: 16px;
+      display: flex;
+      gap: 16px;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .88rem;
+      font-weight: 600;
+      transition: color .15s ease;
+    }
+    nav a:hover { color: var(--green); }
+
+    header .tag {
+      margin-left: auto;
+      font-size: .8rem;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      background: rgba(19, 26, 34, .8);
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
     main {
       width: 100%;
       max-width: 980px;
-      padding: 20px 20px 60px;
+      padding: 36px 20px 60px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
     }
+
     .hero-icon {
       width: 112px;
       height: 112px;
@@ -59,49 +119,58 @@
       image-rendering: pixelated;
       box-shadow: 0 0 0 1px var(--line), 0 20px 60px rgba(0, 0, 0, .55);
       margin-bottom: 22px;
+      animation: floatIcon 4s ease-in-out infinite;
     }
+
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
     h1 {
       margin: 0 0 12px;
-      font-size: clamp(2rem, 6vw, 3.4rem);
+      font-size: clamp(2.1rem, 6vw, 3.5rem);
       line-height: 1.05;
       letter-spacing: -1px;
     }
     h1 span { color: var(--green); }
+
     .sub {
       margin: 0 0 34px;
-      max-width: 560px;
+      max-width: 580px;
       color: var(--muted);
       font-size: 1.08rem;
-      line-height: 1.55;
+      line-height: 1.6;
     }
+
     .download {
       position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 16px;
-      padding: 26px 56px;
+      padding: 24px 52px;
       min-width: min(100%, 440px);
       border: none;
       border-radius: 18px;
       background: linear-gradient(180deg, #4bea7a 0%, var(--green) 45%, var(--green-dark) 100%);
       color: #06210f;
       font-family: inherit;
-      font-size: clamp(1.2rem, 3.4vw, 1.75rem);
+      font-size: clamp(1.15rem, 3.4vw, 1.7rem);
       font-weight: 900;
       letter-spacing: .3px;
       text-transform: uppercase;
       text-decoration: none;
-      cursor: pointer;
       box-shadow: 0 10px 0 #176f32, 0 22px 50px var(--green-glow);
       transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
     }
-    .download svg { width: 34px; height: 34px; flex: none; }
+    .download svg { width: 32px; height: 32px; flex: none; }
     .download:hover { filter: brightness(1.06); transform: translateY(-2px); box-shadow: 0 12px 0 #176f32, 0 26px 60px var(--green-glow); }
     .download:active { transform: translateY(6px); box-shadow: 0 4px 0 #176f32, 0 10px 26px var(--green-glow); }
     .download:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
     .meta {
-      margin-top: 18px;
+      margin-top: 20px;
       font-size: .9rem;
       color: var(--muted);
       display: flex;
@@ -110,11 +179,14 @@
       gap: 8px 18px;
     }
     .meta b { color: var(--text); font-weight: 600; }
+    .meta a { color: var(--green); text-decoration: none; border-bottom: 1px dashed rgba(61, 220, 106, .5); }
+    .meta a:hover { border-bottom-style: solid; }
+
     .cards {
       margin-top: 64px;
       width: 100%;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
       text-align: left;
     }
@@ -123,46 +195,51 @@
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 22px;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(61, 220, 106, .45);
+      background: var(--panel-hover);
     }
     .card .emoji { font-size: 1.5rem; }
     .card h2 { margin: 10px 0 8px; font-size: 1.02rem; }
     .card p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.55; }
-    .mods {
-      margin-top: 54px;
+
+    .mods, .steps, .server {
+      margin-top: 48px;
       width: 100%;
-      text-align: left;
       background: var(--panel);
       border: 1px solid var(--line);
       border-radius: 18px;
       padding: 28px clamp(20px, 4vw, 38px);
+      scroll-margin-top: 84px;
     }
+
+    .mods { text-align: left; }
     .mods > h2 { margin: 0 0 6px; font-size: 1.25rem; }
     .mods > .lead { margin: 0 0 22px; color: var(--muted); font-size: .93rem; line-height: 1.5; }
     .mods-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .mod-group { background: #0e141b; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+    .mod-group {
+      background: #0e141b;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      transition: border-color .18s ease;
+    }
+    .mod-group:hover { border-color: rgba(61, 220, 106, .35); }
     .mod-group h3 { margin: 0 0 12px; font-size: .8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--green); }
     .mod-group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
     .mod-group li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: .95rem; }
     .mod-group li span { color: var(--muted); font-size: .85rem; white-space: nowrap; }
-    .steps {
-      margin-top: 54px;
-      width: 100%;
-      text-align: left;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 28px clamp(20px, 4vw, 38px);
-    }
+
+    .steps { text-align: left; }
     .steps h2 { margin: 0 0 18px; font-size: 1.25rem; }
-    .steps ol { margin: 0; padding-left: 22px; color: var(--muted); line-height: 1.8; font-size: .97rem; }
+    .steps ol { margin: 0; padding-left: 22px; color: var(--muted); line-height: 1.85; font-size: .97rem; }
     .steps strong { color: var(--text); }
+
     .server {
-      margin-top: 54px;
-      width: 100%;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 24px 20px;
+      padding: 26px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -190,9 +267,26 @@
       border: 1px solid var(--line);
       border-radius: 10px;
       padding: 10px 16px;
-      cursor: pointer;
+      transition: border-color .15s ease, color .15s ease, transform .1s ease;
     }
     .copy:hover { border-color: var(--green); color: var(--green); }
+    .copy:active { transform: scale(.97); }
+
+    /* Particules de terre au clic */
+    .dirt-particle {
+      position: fixed;
+      width: 7px;
+      height: 7px;
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 1px;
+      animation: dirtPop .55s cubic-bezier(.16, .84, .44, 1) forwards;
+    }
+    @keyframes dirtPop {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(.3); opacity: 0; }
+    }
+
     footer {
       margin-top: auto;
       padding: 26px 20px 34px;
@@ -200,13 +294,24 @@
       font-size: .82rem;
       text-align: center;
     }
+
+    @media (max-width: 640px) {
+      nav { display: none; }
+    }
   </style>
 </head>
 <body>
   <header>
-    <img src="icon.png" alt="Icône du launcher">
-    <span class="brand">Coco Launcher</span>
-    <span class="tag">Minecraft 1.21.1 · Fabric</span>
+    <div class="header-inner">
+      <img src="icon.png" alt="Icône du launcher">
+      <span class="brand">Coco Launcher</span>
+      <nav aria-label="Navigation">
+        <a href="#mods">Mods</a>
+        <a href="#install">Installation</a>
+        <a href="#serveur">Serveur</a>
+      </nav>
+      <span class="tag">Minecraft 1.21.1 · Fabric</span>
+    </div>
   </header>
 
   <main>
@@ -229,7 +334,7 @@
     <div class="meta">
       <span><b>Windows 10/11</b> 64 bits</span>
       <span><b>19,4 Mo</b> · fichier .exe</span>
-      <span><b>Java 21</b> requis</span>
+      <span><b>Java 21</b> requis (<a href="https://adoptium.net/temurin/releases/?version=21" target="_blank" rel="noopener">télécharger</a>)</span>
     </div>
 
     <section class="cards">
@@ -255,7 +360,7 @@
       </div>
     </section>
 
-    <section class="mods" aria-label="Mods du pack">
+    <section class="mods" id="mods" aria-label="Mods du pack">
       <h2>Les mods du pack</h2>
       <p class="lead">13 mods installés automatiquement à la bonne version : 6 mods de contenu et 7 bibliothèques.</p>
       <div class="mods-grid">
@@ -285,7 +390,7 @@
       </div>
     </section>
 
-    <section class="steps">
+    <section class="steps" id="install">
       <h2>Comment jouer</h2>
       <ol>
         <li><strong>Télécharge</strong> le launcher avec le gros bouton vert ci-dessus.</li>
@@ -295,7 +400,7 @@
       </ol>
     </section>
 
-    <section class="server" aria-label="Serveur Minecraft">
+    <section class="server" id="serveur" aria-label="Serveur Minecraft">
       <span class="label">Rejoins le serveur</span>
       <div class="ip-row">
         <code id="server-ip">82.124.164.250:25566</code>
@@ -336,6 +441,26 @@
     dl.addEventListener("click", function () {
       var meta = document.querySelector(".meta");
       meta.innerHTML = "<span><b>Téléchargement lancé…</b> vérifie le dossier Téléchargements de ton PC.</span>";
+    });
+
+    // Effet particules de bloc de terre au clic.
+    var dirtColors = ["#866043", "#6b4c35", "#9c7150", "#5aa339", "#4a8a2e"];
+    document.addEventListener("click", function (e) {
+      for (var i = 0; i < 6; i++) {
+        var p = document.createElement("span");
+        p.className = "dirt-particle";
+        p.style.left = (e.clientX - 3) + "px";
+        p.style.top = (e.clientY - 3) + "px";
+        p.style.background = dirtColors[Math.floor(Math.random() * dirtColors.length)];
+        var angle = Math.random() * Math.PI * 2;
+        var dist = 16 + Math.random() * 26;
+        p.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+        p.style.setProperty("--dy", (Math.sin(angle) * dist - 8) + "px");
+        document.body.appendChild(p);
+        setTimeout((function (el) {
+          return function () { el.remove(); };
+        })(p), 560);
+      }
     });
   </script>
 </body>
