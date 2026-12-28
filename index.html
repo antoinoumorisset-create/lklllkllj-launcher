@@ -392,7 +392,20 @@
       color: var(--muted);
     }
     .cookie-banner strong { color: var(--text); }
-    .cookie-actions { display: flex; gap: 8px; }
+    .cookie-list {
+      font-family: var(--mono);
+      font-size: .76rem;
+      color: var(--text);
+      background: rgba(12, 14, 16, .85);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 8px 10px;
+      max-height: 110px;
+      overflow-y: auto;
+      word-break: break-all;
+    }
+    .cookie-list span { color: var(--muted); }
+    .cookie-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .cookie-btn {
       flex: 1;
       font-family: inherit;
@@ -606,12 +619,14 @@
 
   <footer>
     Coco Launcher · Minecraft 1.21.1 + Fabric 0.19.5 · Windows 64 bits ·
-    <a href="#" id="cookie-settings">Cookies</a>
+    <a href="#" id="cookie-settings">Confidentialité &amp; Cookies</a>
   </footer>
 
-  <aside class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Préférences de cookies">
-    <p><strong>Cookies</strong> — Ce site utilise des cookies pour mémoriser ton choix et tes préférences.</p>
+  <aside class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Confidentialité et cookies">
+    <p><strong>Confidentialité &amp; Cookies</strong> — Voici les vrais cookies actuellement enregistrés sur ton navigateur pour ce site :</p>
+    <div class="cookie-list" id="cookie-list"></div>
     <div class="cookie-actions">
+      <button class="cookie-btn" type="button" id="cookie-clear">Supprimer</button>
       <button class="cookie-btn" type="button" id="cookie-refuse">Refuser</button>
       <button class="cookie-btn accept" type="button" id="cookie-accept">Accepter</button>
     </div>
@@ -732,11 +747,28 @@
     }
 
     var cookieBanner = document.getElementById("cookie-banner");
+    var cookieList = document.getElementById("cookie-list");
     var cookieAccept = document.getElementById("cookie-accept");
     var cookieRefuse = document.getElementById("cookie-refuse");
+    var cookieClear = document.getElementById("cookie-clear");
     var cookieSettings = document.getElementById("cookie-settings");
 
+    function renderCookies() {
+      var raw = document.cookie.trim();
+      if (!raw) {
+        cookieList.innerHTML = "<span>Aucun cookie enregistré.</span>";
+        return;
+      }
+      var items = raw.split(";").map(function (c) {
+        return c.trim();
+      }).filter(Boolean);
+      cookieList.innerHTML = items.map(function (c) {
+        return "<div>" + c.replace(/</g, "&lt;") + "</div>";
+      }).join("");
+    }
+
     if (!getCookie("coco_cookies")) {
+      renderCookies();
       cookieBanner.classList.add("is-visible");
     }
 
@@ -744,17 +776,29 @@
       setCookie("coco_cookies", "accepted", 365);
       var visits = parseInt(getCookie("coco_visits") || "0", 10) + 1;
       setCookie("coco_visits", String(visits), 365);
+      renderCookies();
       cookieBanner.classList.remove("is-visible");
     });
 
     cookieRefuse.addEventListener("click", function () {
       setCookie("coco_cookies", "refused", 365);
       setCookie("coco_visits", "", -1);
+      renderCookies();
       cookieBanner.classList.remove("is-visible");
+    });
+
+    cookieClear.addEventListener("click", function () {
+      var items = document.cookie.split(";");
+      for (var i = 0; i < items.length; i++) {
+        var name = items[i].split("=")[0].trim();
+        if (name) setCookie(name, "", -1);
+      }
+      renderCookies();
     });
 
     cookieSettings.addEventListener("click", function (e) {
       e.preventDefault();
+      renderCookies();
       cookieBanner.classList.add("is-visible");
     });
 
