@@ -167,14 +167,70 @@
       100% { transform: scale(1); opacity: 1; }
     }
 
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: .78rem;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      background: rgba(12, 14, 16, .55);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero-badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
     h1 {
-      margin: 0 0 10px;
-      font-size: clamp(2.1rem, 5.5vw, 3.3rem);
-      line-height: 1.05;
-      letter-spacing: -1px;
+      margin: 0 0 12px;
+      font-size: clamp(2.3rem, 6vw, 3.6rem);
+      line-height: 1.04;
+      letter-spacing: -1.4px;
+      font-weight: 800;
       text-align: center;
     }
     h1 span { color: var(--green); }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .cmd-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(12, 14, 16, .72);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px 12px 18px;
+      font-family: var(--mono);
+      font-size: .92rem;
+      color: var(--text);
+    }
+    .cmd-box .prompt { color: var(--green); user-select: none; }
+    .cmd-box code { color: var(--text); user-select: all; }
+    .cmd-box button {
+      font-family: var(--mono);
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 6px 10px;
+      transition: color .12s ease, border-color .12s ease;
+    }
+    .cmd-box button:hover { color: var(--green); border-color: var(--green); }
 
     .sub {
       margin: 0 0 30px;
@@ -524,20 +580,32 @@
       </svg>
     </div>
 
+    <div class="hero-badge">
+      <span class="dot"></span>
+      <span>v2.2.1 · Minecraft 1.21.1 + Fabric</span>
+    </div>
+
     <h1>Coco <span>Launcher</span></h1>
     <p class="sub">
       Le lanceur du modpack lklllkllj. Un bouton <strong>▶ JOUER</strong> :
       Minecraft 1.21.1, Fabric et les 13 mods s'installent automatiquement.
     </p>
 
-    <a class="download" href="https://github.com/antoinoumorisset-create/lklllkllj-launcher/releases/download/v2.2.1/CocoLauncher.exe" rel="noopener" id="dl">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 3v12"/>
-        <path d="M6 11l6 6 6-6"/>
-        <path d="M4 21h16"/>
-      </svg>
-      Télécharger le launcher
-    </a>
+    <div class="hero-actions">
+      <a class="download" href="https://github.com/antoinoumorisset-create/lklllkllj-launcher/releases/download/v2.2.1/CocoLauncher.exe" rel="noopener" id="dl">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12"/>
+          <path d="M6 11l6 6 6-6"/>
+          <path d="M4 21h16"/>
+        </svg>
+        Télécharger
+      </a>
+      <div class="cmd-box" title="Adresse du serveur Minecraft">
+        <span class="prompt">$</span>
+        <code id="hero-ip">82.124.164.250:25566</code>
+        <button type="button" id="hero-copy">Copier</button>
+      </div>
+    </div>
 
     <div class="meta">
       <span><b>Windows 10/11</b> 64 bits</span>
@@ -655,6 +723,19 @@
         try { document.execCommand("copy"); done(); } catch (e) {}
       }
     });
+
+    var heroCopy = document.getElementById("hero-copy");
+    if (heroCopy) {
+      heroCopy.addEventListener("click", function () {
+        var text = document.getElementById("hero-ip").textContent.trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            heroCopy.textContent = "Copié !";
+            setTimeout(function () { heroCopy.textContent = "Copier"; }, 1800);
+          });
+        }
+      });
+    }
 
     var dl = document.getElementById("dl");
     dl.addEventListener("click", function () {
