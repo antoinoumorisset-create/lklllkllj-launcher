@@ -112,14 +112,57 @@
       text-align: center;
     }
 
-    .hero-icon {
+    .hero-block {
+      position: relative;
+      width: 120px;
+      height: 128px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      animation: floatIcon 4s ease-in-out infinite;
+    }
+    .hero-block svg.block-svg {
       width: 112px;
       height: 112px;
-      border-radius: 24px;
-      image-rendering: pixelated;
-      box-shadow: 0 0 0 1px var(--line), 0 20px 60px rgba(0, 0, 0, .55);
-      margin-bottom: 22px;
-      animation: floatIcon 4s ease-in-out infinite;
+      filter: drop-shadow(0 16px 18px rgba(0, 0, 0, .55));
+      transition: transform .1s ease, opacity .15s ease;
+    }
+    .hero-block:hover svg.block-svg { transform: scale(1.04); }
+    .hero-block.is-hit { animation: blockShake .18s ease; }
+    .hero-block.is-broken svg.block-svg,
+    .hero-block.is-broken svg.cracks-svg {
+      transform: scale(0);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .hero-block.is-respawning svg.block-svg {
+      animation: blockRespawn .38s cubic-bezier(.22, 1.35, .36, 1) forwards;
+    }
+    .hero-block svg.cracks-svg {
+      position: absolute;
+      inset: 8px 4px;
+      width: 112px;
+      height: 112px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .08s ease;
+    }
+    .hero-block[data-stage="1"] svg.cracks-svg { opacity: .65; }
+    .hero-block[data-stage="2"] svg.cracks-svg { opacity: 1; }
+
+    @keyframes blockShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(-4px, 2px) rotate(-3deg); }
+      50% { transform: translate(4px, -2px) rotate(3deg); }
+      75% { transform: translate(-3px, -1px) rotate(-2deg); }
+    }
+    @keyframes blockRespawn {
+      0% { transform: scale(0); opacity: 0; }
+      70% { transform: scale(1.12); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
     }
 
     @keyframes floatIcon {
@@ -315,7 +358,46 @@
   </header>
 
   <main>
-    <img class="hero-icon" src="icon.png" alt="Coco Launcher">
+    <div class="hero-block" id="hero-block" role="button" tabindex="0" aria-label="Bloc de terre Minecraft interactif — clique pour le casser" title="Clique pour casser le bloc !">
+      <svg class="block-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+        <defs>
+          <clipPath id="top-face"><polygon points="32,6 58,20 32,34 6,20"/></clipPath>
+          <clipPath id="left-face"><polygon points="6,20 32,34 32,60 6,46"/></clipPath>
+          <clipPath id="right-face"><polygon points="58,20 32,34 32,60 58,46"/></clipPath>
+        </defs>
+        <!-- Face supérieure (herbe) -->
+        <g clip-path="url(#top-face)">
+          <rect x="6" y="6" width="52" height="28" fill="#68c842"/>
+          <rect x="14" y="8" width="9" height="9" fill="#7ae052"/>
+          <rect x="32" y="8" width="9" height="9" fill="#58b236"/>
+          <rect x="23" y="15" width="9" height="9" fill="#7ae052"/>
+          <rect x="41" y="15" width="9" height="9" fill="#58b236"/>
+          <rect x="14" y="21" width="9" height="9" fill="#58b236"/>
+          <rect x="32" y="21" width="9" height="9" fill="#7ae052"/>
+        </g>
+        <!-- Face gauche (terre) -->
+        <g clip-path="url(#left-face)">
+          <rect x="6" y="20" width="26" height="40" fill="#7d563a"/>
+          <rect x="6" y="20" width="9" height="10" fill="#6c4930"/>
+          <rect x="24" y="28" width="8" height="10" fill="#8f6445"/>
+          <rect x="12" y="34" width="10" height="9" fill="#6c4930"/>
+          <rect x="6" y="42" width="9" height="10" fill="#8f6445"/>
+          <rect x="20" y="46" width="10" height="10" fill="#6c4930"/>
+        </g>
+        <!-- Face droite (terre ombrée) -->
+        <g clip-path="url(#right-face)">
+          <rect x="32" y="20" width="26" height="40" fill="#5e3f29"/>
+          <rect x="40" y="24" width="9" height="10" fill="#4f3421"/>
+          <rect x="32" y="32" width="8" height="10" fill="#6d4a31"/>
+          <rect x="44" y="36" width="10" height="9" fill="#4f3421"/>
+          <rect x="34" y="44" width="10" height="10" fill="#4f3421"/>
+          <rect x="48" y="42" width="10" height="10" fill="#6d4a31"/>
+        </g>
+      </svg>
+      <svg class="cracks-svg" viewBox="0 0 64 64" fill="none" stroke="#1b120b" stroke-width="2" stroke-linecap="square">
+        <path d="M32 18 L27 24 L31 30 L26 36 M32 34 L38 39 L35 46 M20 32 L25 36 L22 43 M44 28 L39 33 L43 40"/>
+      </svg>
+    </div>
     <h1>Coco <span>Launcher</span></h1>
     <p class="sub">
       Le lanceur tout-en-un du modpack lklllkllj. Un seul bouton <strong>▶ JOUER</strong> :
@@ -445,21 +527,71 @@
 
     // Effet particules de bloc de terre au clic.
     var dirtColors = ["#866043", "#6b4c35", "#9c7150", "#5aa339", "#4a8a2e"];
-    document.addEventListener("click", function (e) {
-      for (var i = 0; i < 6; i++) {
+    function spawnParticles(x, y, count, spread) {
+      for (var i = 0; i < count; i++) {
         var p = document.createElement("span");
         p.className = "dirt-particle";
-        p.style.left = (e.clientX - 3) + "px";
-        p.style.top = (e.clientY - 3) + "px";
+        p.style.left = (x - 3) + "px";
+        p.style.top = (y - 3) + "px";
         p.style.background = dirtColors[Math.floor(Math.random() * dirtColors.length)];
         var angle = Math.random() * Math.PI * 2;
-        var dist = 16 + Math.random() * 26;
+        var dist = (spread * 0.4) + Math.random() * spread;
         p.style.setProperty("--dx", Math.cos(angle) * dist + "px");
         p.style.setProperty("--dy", (Math.sin(angle) * dist - 8) + "px");
         document.body.appendChild(p);
         setTimeout((function (el) {
           return function () { el.remove(); };
         })(p), 560);
+      }
+    }
+
+    document.addEventListener("click", function (e) {
+      if (e.target.closest("#hero-block")) return;
+      spawnParticles(e.clientX, e.clientY, 6, 30);
+    });
+
+    // Bloc de terre destructible qui réapparaît.
+    var heroBlock = document.getElementById("hero-block");
+    var hitStage = 0;
+    var broken = false;
+
+    function hitBlock(e) {
+      if (broken) return;
+      var rect = heroBlock.getBoundingClientRect();
+      var cx = (e && e.clientX) ? e.clientX : rect.left + rect.width / 2;
+      var cy = (e && e.clientY) ? e.clientY : rect.top + rect.height / 2;
+
+      hitStage++;
+      heroBlock.classList.remove("is-hit");
+      void heroBlock.offsetWidth;
+      heroBlock.classList.add("is-hit");
+
+      if (hitStage < 3) {
+        heroBlock.setAttribute("data-stage", String(hitStage));
+        spawnParticles(cx, cy, 8, 36);
+      } else {
+        broken = true;
+        heroBlock.removeAttribute("data-stage");
+        heroBlock.classList.add("is-broken");
+        spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 24, 65);
+
+        setTimeout(function () {
+          heroBlock.classList.remove("is-broken");
+          heroBlock.classList.add("is-respawning");
+          hitStage = 0;
+          broken = false;
+          setTimeout(function () {
+            heroBlock.classList.remove("is-respawning");
+          }, 400);
+        }, 1500);
+      }
+    }
+
+    heroBlock.addEventListener("click", hitBlock);
+    heroBlock.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        hitBlock();
       }
     });
   </script>
