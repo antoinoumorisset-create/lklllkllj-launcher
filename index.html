@@ -304,6 +304,42 @@
     .feat h2 { margin: 0 0 6px; font-size: 1rem; }
     .feat p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
 
+    /* Actualités / Changelog */
+    .news {
+      margin-top: 40px;
+      width: 100%;
+      background: transparent;
+      padding: 26px 0;
+      scroll-margin-top: 80px;
+    }
+    .news h2 { margin: 0 0 4px; font-size: 1.15rem; }
+    .news .lead { margin: 0 0 18px; color: var(--muted); font-size: .9rem; }
+    .news-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+    .news-item {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+    .news-ver {
+      font-family: var(--mono);
+      font-size: .8rem;
+      color: var(--green);
+      font-weight: 700;
+    }
+    .news-body strong { display: block; font-size: .95rem; margin-bottom: 3px; }
+    .news-body p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.5; }
+    @media (max-width: 560px) {
+      .news-item { grid-template-columns: 1fr; gap: 4px; }
+    }
+
     /* Mods */
     .mods {
       margin-top: 40px;
@@ -532,6 +568,7 @@
       </svg>
       <span class="brand">Coco Launcher</span>
       <nav aria-label="Navigation">
+        <a href="#actus">Actualités</a>
         <a href="#mods">Mods</a>
         <a href="#install">Installation</a>
         <a href="#serveur">Serveur</a>
@@ -635,6 +672,34 @@
         <h2>Hors-ligne</h2>
         <p>Pas besoin de compte Microsoft. Le solo et le LAN fonctionnent.</p>
       </div>
+    </section>
+
+    <section class="news" id="actus" aria-label="Actualités du launcher">
+      <h2>Actualités du launcher</h2>
+      <p class="lead">Dernières mises à jour et nouveautés de Coco Launcher.</p>
+      <ul class="news-list">
+        <li class="news-item">
+          <span class="news-ver">v2.2.1</span>
+          <div class="news-body">
+            <strong>Nettoyage du pack &amp; stabilité</strong>
+            <p>Suppression de Simple Voice Chat pour alléger le démarrage et mise à jour des 13 mods en Minecraft 1.21.1 + Fabric 0.19.5.</p>
+          </div>
+        </li>
+        <li class="news-item">
+          <span class="news-ver">v2.1</span>
+          <div class="news-body">
+            <strong>Nouvelle interface &amp; installation auto</strong>
+            <p>Refonte de l'interface du launcher, gestion simplifiée de la RAM et vérification automatique des fichiers avant lancement.</p>
+          </div>
+        </li>
+        <li class="news-item">
+          <span class="news-ver">v1.3</span>
+          <div class="news-body">
+            <strong>Lancement en un clic</strong>
+            <p>Première version autonome avec téléchargement automatique de Minecraft, Fabric et mode hors-ligne intégré.</p>
+          </div>
+        </li>
+      </ul>
     </section>
 
     <section class="mods" id="mods" aria-label="Mods du pack">
