@@ -9,9 +9,9 @@
   <style>
     :root {
       --bg: #0c0e10;
-      --surface: #14171a;
-      --surface-2: #1a1e22;
-      --line: #272c33;
+      --surface: rgba(20, 23, 26, .68);
+      --surface-2: rgba(26, 30, 34, .82);
+      --line: rgba(255, 255, 255, .12);
       --text: #eef1f4;
       --muted: #8f99a6;
       --green: #45d168;
@@ -41,6 +41,30 @@
     }
 
     a, button, [role="button"], .copy, .download, nav a { cursor: var(--dirt-cursor-pointer); }
+
+    html.normal-cursor,
+    html.normal-cursor body { cursor: auto !important; }
+    html.normal-cursor a,
+    html.normal-cursor button,
+    html.normal-cursor [role="button"],
+    html.normal-cursor .copy,
+    html.normal-cursor .download,
+    html.normal-cursor nav a { cursor: pointer !important; }
+
+    .cursor-toggle {
+      margin-left: auto;
+      font-family: inherit;
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: color .12s ease, border-color .12s ease;
+    }
+    .cursor-toggle:hover { color: var(--text); border-color: var(--green); }
 
     header {
       position: sticky;
@@ -72,7 +96,6 @@
     }
     nav a:hover { color: var(--text); }
     .tag {
-      margin-left: auto;
       font-family: var(--mono);
       font-size: .76rem;
       color: var(--muted);
@@ -205,6 +228,8 @@
       border: 1px solid var(--line);
       border-radius: 10px;
       background: var(--surface);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       overflow: hidden;
     }
     .feat {
@@ -229,6 +254,8 @@
       margin-top: 40px;
       width: 100%;
       background: var(--surface);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px solid var(--line);
       border-radius: 10px;
       padding: 26px 28px;
@@ -266,6 +293,8 @@
     }
     .steps, .server {
       background: var(--surface);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px solid var(--line);
       border-radius: 10px;
       padding: 24px 26px;
@@ -445,6 +474,7 @@
         <a href="#install">Installation</a>
         <a href="#serveur">Serveur</a>
       </nav>
+      <button class="cursor-toggle" id="cursor-toggle" type="button">Souris normale</button>
       <span class="tag">MC 1.21.1 · Fabric</span>
     </div>
   </header>
@@ -733,6 +763,13 @@
     cookieSettings.addEventListener("click", function (e) {
       e.preventDefault();
       cookieBanner.classList.add("is-visible");
+    });
+
+    // Bouton pour remettre la souris normale (ou remettre le bloc).
+    var cursorToggle = document.getElementById("cursor-toggle");
+    cursorToggle.addEventListener("click", function () {
+      var isNormal = document.documentElement.classList.toggle("normal-cursor");
+      cursorToggle.textContent = isNormal ? "Souris bloc" : "Souris normale";
     });
   </script>
 </body>
